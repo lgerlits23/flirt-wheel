@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Колесо флирта</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f2e9; /* светло-бежевый фон */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #0b0c2a;
+  }
+  h1 {
+    color: #d2699a;
+    margin-bottom: 5px;
+    text-align: center;
+  }
+  p.description {
+    max-width: 90%;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4d4d4d;
+    font-size: 16px;
+  }
+  #wheel-container {
+    position: relative;
+    width: 90vw;
+    max-width: 400px;
+    height: 90vw;
+    max-height: 400px;
+    margin-bottom: 20px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 5s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  #pointer {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 30px solid #d2699a;
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  button {
+    padding: 15px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    background: #d2699a;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #c05588;
+  }
+  #card {
+    margin-top: 20px;
+    padding: 20px;
+    width: 90%;
+    max-width: 350px;
+    min-height: 120px;
+    text-align: center;
+    border-radius: 15px;
+    background: #fff;
+    color: #0b0c2a;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-size: 16px;
+  }
+  text.category-label {
+    fill: #0b0c2a; /* темно-синий */
+    font-weight: bold;
+    font-size: 16px;
+    dominant-baseline: middle;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Колесо флирта</h1>
+<p class="description">
+«Колесо флирта» — это лёгкая, интерактивная игра для пар 18+, созданная как безопасное пространство для откровенных разговоров, совместных открытий и весёлых моментов. Игра помогает партнёрам говорить о желаниях, фантазиях и интимных темах без стеснения — через юмор, доверие и игру.
+</p>
+
+<div id="wheel-container">
+  <div id="pointer"></div>
+  <svg id="wheel" viewBox="0 0 400 400">
+    <g transform="translate(200,200)">
+      <!-- Сегменты "торта" -->
+      <path d="M0,0 L0,-180 A180,180 0 0,1 180,0 Z" fill="#f4b6c2"></path>
+      <path d="M0,0 L180,0 A180,180 0 0,1 0,180 Z" fill="#f9d1c1"></path>
+      <path d="M0,0 L0,180 A180,180 0 0,1 -180,0 Z" fill="#b0e0e6"></path>
+      <path d="M0,0 L-180,0 A180,180 0 0,1 0,-180 Z" fill="#d8bfd8"></path>
+
+      <!-- Названия категорий внутри сегментов -->
+      <text class="category-label" x="90" y="-90">Вопрос</text>
+      <text class="category-label" x="90" y="90">Задание</text>
+      <text class="category-label" x="-90" y="90">Юмор</text>
+      <text class="category-label" x="-90" y="-90">Фантазия</text>
+    </g>
+  </svg>
+</div>
+
+<button id="spin-btn">Крутить колесо</button>
+<button id="skip-btn">Пропустить карточку</button>
+
+<div id="card">Здесь появится карточка</div>
+
+<script>
+const wheel = document.getElementById('wheel');
+const card = document.getElementById('card');
+const spinBtn = document.getElementById('spin-btn');
+const skipBtn = document.getElementById('skip-btn');
+
+const categories = {
+  'Вопрос': [
+    'Какие ласки тебе нравятся больше всего — лёгкие, страстные или нежные?',
+    'Есть ли у тебя любимая зона прикосновений, о которой я не знаю?',
+    'Любишь ли ты, когда я инициирую близость, или предпочитаешь делать первый шаг сам(а)?',
+    'Какой способ проявления страсти тебя заводит сильнее всего?',
+    'Есть ли у тебя «секретная» фантазия, о которой хотелось бы рассказать?'
+  ],
+  'Задание': [
+    'Флирт на слух. Скажи партнёру фразу, которая звучит как флирт, но не содержит прямых слов о теле.',
+    'Секрет жеста. Придумай один жест, который будет означать «я хочу тебя» — покажи партнёру.',
+    'Температура. Найди способ «нагревать» или «охлаждать» партнёра без слов.',
+    'Открой глаза. Один закрывает глаза, второй описывает, как выглядит его лицо, руки, губы.',
+    'Слово на теле. Скажи одно слово, которое у тебя ассоциируется с телом партнёра.'
+  ],
+  'Юмор': [
+    'Что самое смешное или нелепое случалось с тобой во время романтического момента?',
+    'Если бы у нашей пары было «сексуальное прозвище», как бы оно звучало?',
+    'Какая песня лучше всего описывает наш флирт?',
+    'Какое комплимент тебе когда-либо делали, от которого хотелось и смеяться, и краснеть?',
+    'Какое романтическое клише ты бы точно не хотел(а) повторять?'
+  ],
+  'Фантазия': [
+    'Если бы ты мог(ла) на один вечер стать героем любого любовного романа или фильма — кто бы это был?',
+    'Как ты представляешь идеальный «день страсти» — без конкретных деталей, но с ощущениями и настроением?',
+    'В какой момент ты чувствуешь себя особенно привлекательным(ой)?',
+    'Что в поведении партнёра мгновенно вызывает у тебя интерес и внимание?',
+    'Какая песня или мелодия у тебя ассоциируется с притяжением?'
+  ]
+};
+
+let currentRotation = 0;
+
+function getRandomInt(max) { return Math.floor(Math.random() * max); }
+
+function spinWheel() {
+  const extraRotation = 1080 + getRandomInt(360);
+  currentRotation += extraRotation;
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(() => {
+    const deg = currentRotation % 360;
+    let categoryIndex = Math.floor(deg / 90);
+    categoryIndex = (4 - categoryIndex) % 4;
+    const categoryNames = ['Вопрос','Задание','Юмор','Фантазия'];
+    const category = categoryNames[categoryIndex];
+    showCard(category);
+  }, 5000);
+}
+
+function showCard(category) {
+  const items = categories[category];
+  const randomIndex = getRandomInt(items.length);
+  card.textContent = `${category}: ${items[randomIndex]}`;
+}
+
+spinBtn.addEventListener('click', spinWheel);
+skipBtn.addEventListener('click', () => {
+  const text = card.textContent;
+  const category = text.split(':')[0];
+  showCard(category);
+});
+</script>
+
+</body>
+</html>
